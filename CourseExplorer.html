@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Course Explorer</title>
+    </head>
+
+    <body>
+        <h1 class='center-text'>Course Explorer</h1>
+        <br>
+
+        <!--File input-->
+        <h2>Load Courses (JSON)</h2>
+        <input type='file' id="fileInput" accept=".json">
+        <br>
+        <p id="message" style="color: red;"></p>
+
+        <h2>Sort and Filter</h2>
+
+        <!--Departement Filter-->
+        <label for="department">Department:</label>
+        <select id="department" class="filter">
+        </select>
+
+        <!--Level Filter-->
+        <label for="level">Level:</label>
+        <select id="level" class="filter">
+        </select>
+
+        <!--Credit Filter-->
+        <label for="credit">Credit:</label>
+        <select id="credit" class="filter">
+        </select>
+
+        <!--Instructor Filter-->
+        <label for="instructor">Instructor:</label>
+        <select id="instructor" class="filter">
+        </select>
+
+        <!--Sort-->
+        <label for="sort">Sort By:</label>
+        <select id="sort">
+            <option>None</option>
+            <option>ID (A-Z)</option>
+            <option>ID (Z-A)</option>
+            <option>Title (A-Z)</option>
+            <option>Title (Z-A)</option>
+            <option>Semester (Earliest first)</option>
+            <option>Semester (Latest first)</option>
+        </select>
+        <br>
+        <br>
+
+        <!--# of Results-->
+        <p id="results"></p>
+        <br>
+
+        <!--Selected list and specific course info-->
+        <div class="columns">
+            <div class="left"><select id="selCourses" size="10"></select></div>
+            <div class="right"></div>
+        </div>
+        
+        <script src="CourseExplorer.js"></script>
+    </body>
+    <style>
+        .center-text 
+        {
+            text-align: center;
+        }
+        body 
+        {
+            font-family: arial;
+            color: white;
+            background-color: rgb(21, 20, 31);
+        }
+
+        h1, h2 
+        {
+            background-color: rgb(36, 33, 41);
+        }
+
+        #selCourses, .right
+        {
+            background-color: rgb(70, 62, 79);
+        }
+
+        .right
+        {
+            width: 500px;
+            height: 400px;
+            padding: 20px;
+            font-size: 1rem;
+            border: 5px solid grey;
+        }
+
+        #selCourses
+        {
+            width: 400px;
+            padding: 6xp;
+            font-size: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .columns
+        {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap:10px;
+        }
+    </style>
+</html>
